@@ -1,21 +1,46 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue';
 import SCard from '../components/SCard.vue';
+import SInputText from '../components/SInputText.vue';
 
 const baseUrl = import.meta.env.BASE_URL;
+const search = ref('');
 
 const icons = [
-	{ id: 'leaf', label: 'leaf' },
-	{ id: 'arrow-right', label: 'arrow-right' },
 	{ id: 'arrow-left', label: 'arrow-left' },
-	{ id: 'chevron-right', label: 'chevron-right' },
-	{ id: 'chevron-left', label: 'chevron-left' },
-	{ id: 'search', label: 'search' },
-	{ id: 'mail', label: 'mail' },
-	{ id: 'lock', label: 'lock' },
-	{ id: 'user', label: 'user' },
+	{ id: 'arrow-right', label: 'arrow-right' },
+	{ id: 'bell', label: 'bell' },
+	{ id: 'calendar', label: 'calendar' },
+	{ id: 'camera', label: 'camera' },
 	{ id: 'check', label: 'check' },
+	{ id: 'chevron-left', label: 'chevron-left' },
+	{ id: 'chevron-right', label: 'chevron-right' },
+	{ id: 'clipboard', label: 'clipboard' },
+	{ id: 'file', label: 'file' },
+	{ id: 'home', label: 'home' },
+	{ id: 'image', label: 'image' },
+	{ id: 'leaf', label: 'leaf' },
+	{ id: 'lock', label: 'lock' },
+	{ id: 'mail', label: 'mail' },
+	{ id: 'map-pin', label: 'map-pin' },
+	{ id: 'minus', label: 'minus' },
+	{ id: 'phone', label: 'phone' },
+	{ id: 'plus', label: 'plus' },
+	{ id: 'printer', label: 'printer' },
+	{ id: 'search', label: 'search' },
+	{ id: 'share', label: 'share' },
+	{ id: 'thumbs-down', label: 'thumbs-down' },
+	{ id: 'thumbs-up', label: 'thumbs-up' },
+	{ id: 'trash', label: 'trash' },
+	{ id: 'user', label: 'user' },
 	{ id: 'x-circle', label: 'x-circle' },
 ];
+
+const filteredIcons = computed(() => {
+	const q = search.value.toLowerCase().trim();
+	if (!q) return icons;
+	return icons.filter((icon) => icon.label.includes(q));
+});
 </script>
 
 <template>
@@ -33,17 +58,28 @@ const icons = [
 		</div>
 
 		<SCard>
-			<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-				<div
-					v-for="icon in icons"
-					:key="icon.id"
-					class="flex flex-col items-center gap-3 p-4 rounded-[var(--radius-field)] border border-leaf-muted/15 hover:border-rain-mint/30 transition-colors"
-				>
-					<svg class="size-7 text-mist">
-						<use :href="`${baseUrl}icons.svg#${icon.id}`" />
-					</svg>
-					<code class="text-xs text-leaf-muted font-mono">{{ icon.label }}</code>
+			<div class="space-y-5">
+				<SInputText
+					v-model="search"
+					placeholder="Search icons..."
+					icon-left="search"
+					size="small"
+					full-width
+					clearable
+				/>
+				<div v-if="filteredIcons.length" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+					<div
+						v-for="icon in filteredIcons"
+						:key="icon.id"
+						class="flex flex-col items-center gap-3 p-4 rounded-[var(--radius-field)] border border-leaf-muted/15 hover:border-rain-mint/30 transition-colors"
+					>
+						<svg class="size-7 text-mist">
+							<use :href="`${baseUrl}icons.svg#${icon.id}`" />
+						</svg>
+						<code class="text-xs text-leaf-muted font-mono">{{ icon.label }}</code>
+					</div>
 				</div>
+				<p v-else class="text-sm text-leaf-muted/60 text-center py-8">No icons match "{{ search }}"</p>
 			</div>
 		</SCard>
 

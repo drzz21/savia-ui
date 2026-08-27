@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import SToast from './components/SToast.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -93,6 +94,15 @@ const nav = [
     ],
   },
   {
+    to: '/form',
+    label: 'Form',
+    children: [
+      { hash: 'basic', label: 'Basic' },
+      { hash: 'validation', label: 'Validation' },
+      { hash: 'disabled', label: 'Disabled' },
+    ],
+  },
+  {
     to: '/input-text',
     label: 'Input Text',
     children: [
@@ -101,6 +111,14 @@ const nav = [
       { hash: 'icons', label: 'Icons' },
       { hash: 'states', label: 'States' },
       { hash: 'clearable', label: 'Clearable' },
+    ],
+  },
+  {
+    to: '/knob',
+    label: 'Knob',
+    children: [
+      { hash: 'basic', label: 'Basic' },
+      { hash: 'sizes', label: 'Sizes' },
     ],
   },
   {
@@ -132,11 +150,55 @@ const nav = [
     ],
   },
   {
+    to: '/otp',
+    label: 'OTP Input',
+    children: [
+      { hash: 'basic', label: 'Basic' },
+      { hash: 'states', label: 'States & Sizes' },
+    ],
+  },
+  {
     to: '/radio',
     label: 'Radio',
     children: [
       { hash: 'basic', label: 'Basic' },
       { hash: 'sizes', label: 'Sizes' },
+    ],
+  },
+  {
+    to: '/slider',
+    label: 'Slider',
+    children: [
+      { hash: 'basic', label: 'Basic' },
+      { hash: 'sizes', label: 'Sizes' },
+      { hash: 'steps', label: 'Steps' },
+      { hash: 'range', label: 'Range' },
+    ],
+  },
+  {
+    to: '/textarea',
+    label: 'Textarea',
+    children: [
+      { hash: 'basic', label: 'Basic' },
+      { hash: 'sizes', label: 'Sizes' },
+      { hash: 'auto-resize', label: 'Auto Resize' },
+    ],
+  },
+  {
+    to: '/toast',
+    label: 'Toast',
+    children: [
+      { hash: 'basic', label: 'Basic' },
+      { hash: 'positions', label: 'Positions' },
+    ],
+  },
+  {
+    to: '/table',
+    label: 'Table',
+    children: [
+      { hash: 'basic', label: 'Basic' },
+      { hash: 'striped', label: 'Striped' },
+      { hash: 'sortable', label: 'Sortable' },
     ],
   },
   {
@@ -417,7 +479,6 @@ function handleDonateClick() {
       </div>
 
       <button
-      v-if="false"
         :class="[
           'flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-[var(--radius-field)] transition-colors text-sm font-medium group cursor-pointer',
           isActive('/support')
@@ -443,6 +504,9 @@ function handleDonateClick() {
         <router-view />
       </div>
     </main>
+
+    <!-- Global toast container -->
+    <SToast />
   </div>
 </template>
 

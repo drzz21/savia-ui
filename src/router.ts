@@ -59,6 +59,11 @@ const router = createRouter({
       component: () => import('./pages/FileUploadPage.vue'),
     },
     {
+      path: '/form',
+      name: 'form',
+      component: () => import('./pages/FormPage.vue'),
+    },
+    {
       path: '/stepper',
       name: 'stepper',
       component: () => import('./pages/StepperPage.vue'),
@@ -102,6 +107,36 @@ const router = createRouter({
       path: '/radio',
       name: 'radio',
       component: () => import('./pages/RadioPage.vue'),
+    },
+    {
+      path: '/textarea',
+      name: 'textarea',
+      component: () => import('./pages/TextareaPage.vue'),
+    },
+    {
+      path: '/knob',
+      name: 'knob',
+      component: () => import('./pages/KnobPage.vue'),
+    },
+    {
+      path: '/toast',
+      name: 'toast',
+      component: () => import('./pages/ToastPage.vue'),
+    },
+    {
+      path: '/table',
+      name: 'table',
+      component: () => import('./pages/TablePage.vue'),
+    },
+    {
+      path: '/slider',
+      name: 'slider',
+      component: () => import('./pages/SliderPage.vue'),
+    },
+    {
+      path: '/otp',
+      name: 'otp',
+      component: () => import('./pages/OtpPage.vue'),
     },
     {
       path: '/support',

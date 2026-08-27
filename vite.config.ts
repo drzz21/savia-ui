@@ -46,7 +46,7 @@ export default defineConfig({
     },
     rollupOptions: {
       // No bundlear dependencias externas
-      external: ['vue', 'class-variance-authority'],
+      external: ['vue', 'class-variance-authority', /^prismjs/],
       output: {
         globals: {
           vue: 'Vue',

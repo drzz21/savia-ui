@@ -11,9 +11,9 @@ const disabled = ref(false);
 const indeterminate = ref(true);
 
 const code = `<script setup>
-import { ref } from 'vue';
-import SCheckbox from './components/SCheckbox.vue';
-import SSpace from './components/SSpace.vue';
+${'import'} { ref } from 'vue';
+${'import'} SCheckbox from './components/SCheckbox.vue';
+${'import'} SSpace from './components/SSpace.vue';
 
 const agree = ref(false);
 const news = ref(true);

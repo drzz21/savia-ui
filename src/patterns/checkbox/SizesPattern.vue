@@ -10,9 +10,9 @@ const md = ref(true);
 const lg = ref(true);
 
 const code = `<script setup>
-import { ref } from 'vue';
-import SCheckbox from './components/SCheckbox.vue';
-import SSpace from './components/SSpace.vue';
+${'import'} { ref } from 'vue';
+${'import'} SCheckbox from './components/SCheckbox.vue';
+${'import'} SSpace from './components/SSpace.vue';
 
 const val = ref(true);
 <\/script>

@@ -8,9 +8,9 @@ import SCode from '../../components/SCode.vue';
 const selected = ref('vue');
 
 const code = `<script setup>
-import { ref } from 'vue';
-import SRadio from './components/SRadio.vue';
-import SSpace from './components/SSpace.vue';
+${'import'} { ref } from 'vue';
+${'import'} SRadio from './components/SRadio.vue';
+${'import'} SSpace from './components/SSpace.vue';
 
 const selected = ref('vue');
 <\/script>

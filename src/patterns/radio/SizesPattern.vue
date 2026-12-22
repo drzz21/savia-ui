@@ -10,9 +10,9 @@ const md = ref('a');
 const lg = ref('a');
 
 const code = `<script setup>
-import { ref } from 'vue';
-import SRadio from './components/SRadio.vue';
-import SSpace from './components/SSpace.vue';
+${'import'} { ref } from 'vue';
+${'import'} SRadio from './components/SRadio.vue';
+${'import'} SSpace from './components/SSpace.vue';
 
 const val = ref('a');
 <\/script>

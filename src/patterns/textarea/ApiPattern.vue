@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const props = [
+import ApiTable, { type ApiProp, type ApiEvent } from '../shared/ApiTable.vue';
+
+const props: ApiProp[] = [
   ['modelValue', 'string', "''", 'Current text, bound with v-model.'],
   ['label', 'string', '-', 'Label above the field.'],
   ['placeholder', 'string', '-', 'Text shown when empty.'],
@@ -17,37 +19,14 @@ const props = [
   ['showCount', 'boolean', 'false', 'Shows the character count when maxlength is set.'],
 ];
 
-const events = [
+const events: ApiEvent[] = [
   ['update:modelValue', 'string', 'Emits the new value for v-model.'],
   ['input', 'Event', 'Fires when the user edits the text.'],
   ['focus', 'FocusEvent', 'Fires when the field gains focus.'],
   ['blur', 'FocusEvent', 'Fires when the field loses focus.'],
 ];
-
-const tables = [
-  { title: 'Props', columns: ['Name', 'Type', 'Default', 'Description'], rows: props },
-  { title: 'Events', columns: ['Name', 'Payload', 'Description'], rows: events },
-];
 </script>
 
 <template>
-  <section class="space-y-6">
-    <h3 class="text-lg font-display font-extrabold text-mist">API</h3>
-    <div v-for="table in tables" :key="table.title" class="overflow-x-auto">
-      <table class="w-full text-left text-sm text-leaf-muted">
-        <caption class="pb-3 text-left font-semibold text-mist">{{ table.title }}</caption>
-        <thead>
-          <tr>
-            <th v-for="column in table.columns" :key="column" scope="col" class="p-3 text-mist">{{ column }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in table.rows" :key="row[0]" class="border-t border-leaf-muted/20">
-            <th scope="row" class="p-3 font-mono text-rain-mint">{{ row[0] }}</th>
-            <td v-for="(cell, index) in row.slice(1)" :key="index" class="p-3">{{ cell }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <ApiTable :props="props" :events="events" />
 </template>

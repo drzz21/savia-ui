@@ -181,7 +181,15 @@ const nav = [
     children: [
       { hash: 'basic', label: 'Basic' },
       { hash: 'sizes', label: 'Sizes' },
+      { hash: 'states', label: 'States' },
+      { hash: 'validation', label: 'Validation' },
+      { hash: 'rows', label: 'Rows' },
+      { hash: 'resize', label: 'Resize' },
       { hash: 'auto-resize', label: 'Auto Resize' },
+      { hash: 'character-count', label: 'Character Count' },
+      { hash: 'full-width', label: 'Full Width' },
+      { hash: 'events', label: 'Events' },
+      { hash: 'api', label: 'API' },
     ],
   },
   {
